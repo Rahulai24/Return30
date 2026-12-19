@@ -1,0 +1,12 @@
+.venv/
+node_modules/
+__pycache__/
+storage/*
+!storage/.gitkeep
+.DS_Store
+.env
+.env.*
+*.pyc
+.ipynb_checkpoints/
+uci.zip
+dist/

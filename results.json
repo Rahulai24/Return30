@@ -1,0 +1,240 @@
+{
+  "source": "https://doi.org/10.24432/C5230J",
+  "sha256": "706718c72d914a67564c9748695765351ab9243f74407807dbb7ca4e9a209a4a",
+  "n": 5000,
+  "patients": 4854,
+  "early": 539,
+  "audit": {
+    "unknown": 2461,
+    "duplicates": 0,
+    "fields": 14
+  },
+  "slices": {
+    "All stays": [
+      {
+        "band": "0",
+        "n": 3322,
+        "early": 262
+      },
+      {
+        "band": "1–2",
+        "n": 1316,
+        "early": 179
+      },
+      {
+        "band": "3+",
+        "n": 362,
+        "early": 98
+      }
+    ],
+    "1–3 days": [
+      {
+        "band": "0",
+        "n": 1703,
+        "early": 107
+      },
+      {
+        "band": "1–2",
+        "n": 565,
+        "early": 68
+      },
+      {
+        "band": "3+",
+        "n": 144,
+        "early": 42
+      }
+    ],
+    "4–6 days": [
+      {
+        "band": "0",
+        "n": 1032,
+        "early": 88
+      },
+      {
+        "band": "1–2",
+        "n": 421,
+        "early": 63
+      },
+      {
+        "band": "3+",
+        "n": 120,
+        "early": 35
+      }
+    ],
+    "7–14 days": [
+      {
+        "band": "0",
+        "n": 587,
+        "early": 67
+      },
+      {
+        "band": "1–2",
+        "n": 330,
+        "early": 48
+      },
+      {
+        "band": "3+",
+        "n": 98,
+        "early": 21
+      }
+    ]
+  },
+  "mining": {
+    "rules": [
+      {
+        "items": [
+          "3+ prior stays",
+          "No diabetes drug change"
+        ],
+        "matches": 180,
+        "early": 51,
+        "support": 0.0102,
+        "confidence": 0.2833333333333333,
+        "lift": 2.6283240568954853
+      },
+      {
+        "items": [
+          "3+ prior stays",
+          "Diabetes medication"
+        ],
+        "matches": 289,
+        "early": 80,
+        "support": 0.016,
+        "confidence": 0.2768166089965398,
+        "lift": 2.567872068613542
+      },
+      {
+        "items": [
+          "3+ prior stays",
+          "7+ diagnoses"
+        ],
+        "matches": 286,
+        "early": 78,
+        "support": 0.0156,
+        "confidence": 0.2727272727272727,
+        "lift": 2.5299375948726595
+      },
+      {
+        "items": [
+          "3+ prior stays"
+        ],
+        "matches": 362,
+        "early": 98,
+        "support": 0.0196,
+        "confidence": 0.27071823204419887,
+        "lift": 2.51130085384229
+      },
+      {
+        "items": [
+          "3+ prior stays",
+          "Up to 18 medications"
+        ],
+        "matches": 216,
+        "early": 58,
+        "support": 0.0116,
+        "confidence": 0.26851851851851855,
+        "lift": 2.4908953480382054
+      },
+      {
+        "items": [
+          "19+ medications",
+          "1–2 prior stays"
+        ],
+        "matches": 439,
+        "early": 69,
+        "support": 0.0138,
+        "confidence": 0.1571753986332574,
+        "lift": 1.4580278166350409
+      },
+      {
+        "items": [
+          "Age 80–90 (upper limit excluded)",
+          "Diabetes drug change"
+        ],
+        "matches": 373,
+        "early": 58,
+        "support": 0.0116,
+        "confidence": 0.1554959785522788,
+        "lift": 1.442448780633384
+      }
+    ],
+    "patterns": 644,
+    "agreed": true,
+    "limits": {
+      "support": 0.01,
+      "confidence": 0.15,
+      "lift": 1.3,
+      "max_items": 3
+    }
+  },
+  "km": {
+    "groups": [
+      {
+        "n": 702,
+        "prior": 0.31054131054131057,
+        "early": 65
+      },
+      {
+        "n": 1349,
+        "prior": 0.3535952557449963,
+        "early": 105
+      },
+      {
+        "n": 1827,
+        "prior": 0.3716475095785441,
+        "early": 175
+      },
+      {
+        "n": 801,
+        "prior": 0.5205992509363296,
+        "early": 106
+      },
+      {
+        "n": 321,
+        "prior": 4.420560747663552,
+        "early": 88
+      }
+    ],
+    "silhouette": 0.21783257417812935,
+    "features": [
+      "time_in_hospital",
+      "num_lab_procedures",
+      "num_procedures",
+      "num_medications",
+      "number_inpatient"
+    ]
+  },
+  "tree": {
+    "train": 3755,
+    "test": 1245,
+    "train_patients": 3640,
+    "test_patients": 1214,
+    "overlap": 0,
+    "positive": 125,
+    "auc": 0.5951714285714287,
+    "choices": [
+      {
+        "cutoff": 0.35,
+        "tp": 10,
+        "fp": 26,
+        "tn": 1094,
+        "fn": 115
+      },
+      {
+        "cutoff": 0.15,
+        "tp": 47,
+        "fp": 213,
+        "tn": 907,
+        "fn": 78
+      }
+    ],
+    "features": [
+      "time_in_hospital",
+      "num_lab_procedures",
+      "num_procedures",
+      "num_medications",
+      "number_inpatient",
+      "number_diagnoses"
+    ]
+  }
+}
